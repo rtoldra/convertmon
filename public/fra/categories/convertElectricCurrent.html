@@ -11,6 +11,8 @@
     <link rel="alternate" hreflang="pt" href="../../por/categories/convertElectricCurrent.html">
     <link rel="alternate" hreflang="fr" href="../../fra/categories/convertElectricCurrent.html">
     <link rel="alternate" hreflang="es" href="../../esp/categories/convertElectricCurrent.html">
+    <meta name="description"
+        content="Convertisseur gratuit d'unités de courant électrique. Convertissez des ampères, des milliampères, des coulombs par seconde et bien d'autres unités.">
     <title>Convertmon - Courant électrique</title>
 
 </head>
@@ -28,17 +30,23 @@
 
         <div class="title">
             <h1><a href="../index_fra.html">CONVERTMON</a></h1>
+            <div class="title-bar"></div>
         </div>
 
         <div class="title_family">
             <h2>COURANT ÉLECTRIQUE</h2>
         </div>
 
+        <div>
+            <h4 id="unitsList">Abampères · Ampères · Biots · Coulombs par seconde · Courant Électrique Gaussien · Deciampères · Gigaampères · Kiloampères · 
+                Megaampères · Microampères · Milliampères · Nanoampères · Unités de Courant Électrostatique</h4>
+        </div>
+
     </header>
 
-    <div class="father">
+    <div class="fatherCategories">
 
-        <main>
+        <main class="mainCategories">
 
             <form id="converterForm">
 
@@ -63,7 +71,7 @@
 
         </main>
 
-        <div class="column">
+        <div class="columnCategories">
             <aside id="lateral">
                 <nav>
                     <ul id="menu">
@@ -95,8 +103,10 @@
 
     <footer>
 
-        <a href="../policy_fra.html">Mentions légales</a>
-        <a href="../policy_fra.html">Politique en matière de cookies</a>
+        <!-- <a href="policy_fra.html">Mentions légales</a>
+        <a href="policy_fra.html">Politique en matière de cookies</a> -->
+        <a href="policy_fra.html"></a>
+        <a href="policy_fra.html"></a>
 
     </footer>
 
@@ -107,24 +117,26 @@
         let units = [];
         let translations = {};
 
-        // Carrega el JSON de llenguatge
-        fetch("../../../data/lang_fra.json")
+        fetch("/data/lang_fra.json")
             .then(r => r.json())
-            .then(data => { translations = data.units; });
+            .then(langData => {
 
-        // Carrega el JSON
-        fetch("../../../data/units_data.json")
+                translations = langData.units;
+
+                return fetch("/data/units_data.json");
+
+            })
             .then(r => r.json())
             .then(data => {
-                units = data; // guarda el JSON globalment
 
-                // Filtra només les unitats de categoria "electricCurrent"
+                units = data;
+
                 const electricCurrentUnits = data.filter(x => x.category === "electricCurrent");
-
-                // Extreu els noms únics
                 const unitNames = [...new Set(electricCurrentUnits.map(x => x.from))];
 
-                unitNames.sort();
+                unitNames.sort((a, b) =>
+                    translations[a].localeCompare(translations[b], 'fr')
+                );
 
                 const select1 = document.getElementById("electricCurrent1");
                 const select2 = document.getElementById("electricCurrent2");
@@ -136,10 +148,27 @@
             });
 
 
+        function formatNumber(result, locale) {
+            if (result !== 0 && Math.abs(result) < 1e-15) {
+
+                const [mantissa, exponent] = result.toExponential(10).split("e");
+
+                return `${new Intl.NumberFormat(locale, {
+                    maximumFractionDigits: 10
+                }).format(Number(mantissa))}e${exponent}`;
+            }
+
+            return new Intl.NumberFormat(locale, {
+                maximumFractionDigits: 15
+            }).format(result);
+        }
+
+
         function check() {
 
             const unit1 = document.getElementById("electricCurrent1").value;
             const unit2 = document.getElementById("electricCurrent2").value;
+            const locale = document.documentElement.lang;
 
             const value = parseFloat(document.getElementById("text").value);
 
@@ -161,7 +190,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1].toUpperCase()} = ${result} ${translations[unit2].toUpperCase()}`;
+                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = ${formatNumber(result, locale)} ${translations[unit2]}`;
         }
 
     </script>

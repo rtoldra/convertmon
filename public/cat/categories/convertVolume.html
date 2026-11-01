@@ -11,6 +11,8 @@
     <link rel="alternate" hreflang="pt" href="../../por/categories/convertVolume.html">
     <link rel="alternate" hreflang="fr" href="../../fra/categories/convertVolume.html">
     <link rel="alternate" hreflang="es" href="../../esp/categories/convertVolume.html">
+    <meta name="description"
+        content="Conversor gratuït d'unitats de volum. Converteix litres, centímetres cúbics, pintes i moltes altres unitats.">
     <title>Convertmon - Volum</title>
 
 </head>
@@ -28,17 +30,24 @@
 
         <div class="title">
             <h1><a href="../index_cat.html">CONVERTMON</a></h1>
+            <div class="title-bar"></div>
         </div>
 
         <div class="title_family">
             <h2>VOLUM</h2>
         </div>
 
+        <div>
+            <h4 id="unitsList">Centilitres · Centímetres cúbics · Cullerades E.U.A. · Cullerades G.B. · Culleradetes E.U.A. · Culleradetes G.B. · Decilitres · 
+                Galons E.U.A. - líquid · Galons G.B. · Hectòlitres · Litres · Metres cúbics · Mil·lilitres · Mil·límetres cúbics · Peus cúbics · Pintes E.U.A. - líquid · 
+                Pintes G.B. · Polzades cúbiques · Quarts E.U.A. - líquid · Quarts G.B. · Tasses E.U.A. · Unces E.U.A. - líquid · Unces G.B. - líquid</h4>
+        </div>
+
     </header>
 
-    <div class="father">
+    <div class="fatherCategories">
 
-        <main>
+        <main class="mainCategories">
 
             <form id="converterForm">
 
@@ -63,7 +72,7 @@
 
         </main>
 
-        <div class="column">
+        <div class="columnCategories">
             <aside id="lateral">
                 <nav>
                     <ul id="menu">
@@ -95,8 +104,10 @@
 
     <footer>
 
-        <a href="../policy_cat.html">Avís Legal</a>
-        <a href="../policy_cat.html">Política de Galetes</a>
+        <!-- <a href="../policy_cat.html">Avís Legal</a>
+        <a href="../policy_cat.html">Política de Galetes</a> -->
+        <a href="../policy_cat.html"></a>
+        <a href="../policy_cat.html"></a>
 
     </footer>
 
@@ -107,24 +118,26 @@
         let units = [];
         let translations = {};
 
-        // Carrega el JSON de llenguatge
-        fetch("../../../data/lang_cat.json")
+        fetch("/data/lang_cat.json")
             .then(r => r.json())
-            .then(data => { translations = data.units; });
+            .then(langData => {
 
-        // Carrega el JSON
-        fetch("../../../data/units_data.json")
+                translations = langData.units;
+
+                return fetch("/data/units_data.json");
+
+            })
             .then(r => r.json())
             .then(data => {
-                units = data; // guarda el JSON globalment
 
-                // Filtra només les unitats de categoria "volume"
+                units = data;
+
                 const volumeUnits = data.filter(x => x.category === "volume");
-
-                // Extreu els noms únics
                 const unitNames = [...new Set(volumeUnits.map(x => x.from))];
 
-                unitNames.sort();
+                unitNames.sort((a, b) =>
+                    translations[a].localeCompare(translations[b], 'ca')
+                );
 
                 const select1 = document.getElementById("volume1");
                 const select2 = document.getElementById("volume2");
@@ -136,10 +149,27 @@
             });
 
 
+        function formatNumber(result, locale) {
+            if (result !== 0 && Math.abs(result) < 1e-15) {
+
+                const [mantissa, exponent] = result.toExponential(10).split("e");
+
+                return `${new Intl.NumberFormat(locale, {
+                    maximumFractionDigits: 10
+                }).format(Number(mantissa))}e${exponent}`;
+            }
+
+            return new Intl.NumberFormat(locale, {
+                maximumFractionDigits: 15
+            }).format(result);
+        }
+        
+
         function check() {
 
             const unit1 = document.getElementById("volume1").value;
             const unit2 = document.getElementById("volume2").value;
+            const locale = document.documentElement.lang;
 
             const value = parseFloat(document.getElementById("text").value);
 
@@ -161,7 +191,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1].toUpperCase()} = ${result} ${translations[unit2].toUpperCase()}`;
+                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = ${formatNumber(result, locale)} ${translations[unit2]}`;
         }
 
     </script>

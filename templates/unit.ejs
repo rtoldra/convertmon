@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/css/unit_conversion.css">
   <link rel="icon" href="/img/CM.png" type="image/png">
+  <link rel="alternate" hreflang="ca" href="../cat/index_cat.html">
+  <link rel="alternate" hreflang="en" href="../eng/index_eng.html">
+  <link rel="alternate" hreflang="pt" href="../por/index_por.html">
+  <link rel="alternate" hreflang="fr" href="../fra/index_fra.html">
+  <link rel="alternate" hreflang="es" href="../esp/index_esp.html">
 
   <title>
     <%= translations.categories[conversion.category] %>
@@ -36,26 +41,26 @@
     <div class="subtitle">
       <h2>
         <%= translations.ui.convert %>
-        <%= translations.units[conversion.from].toUpperCase() %>
-        <%= translations.ui.to %>
-        <%= translations.units[conversion.to].toUpperCase() %>
+          <%= translations.units[conversion.from].toUpperCase() %>
+            <%= translations.ui.to %>
+              <%= translations.units[conversion.to].toUpperCase() %>
       </h2>
     </div>
 
     <div class="reverse">
       <a href="/<%= lang %>/unit/<%= conversion.to %>-<%= conversion.from %>">
         <%= translations.ui.convert %>
-        <%= translations.units[conversion.to].toUpperCase() %>
-        <%= translations.ui.to %>
-        <%= translations.units[conversion.from].toUpperCase() %>
+          <%= translations.units[conversion.to].toUpperCase() %>
+            <%= translations.ui.to %>
+              <%= translations.units[conversion.from].toUpperCase() %>
       </a>
     </div>
 
   </header>
 
-  <div class="father">
+  <div class="fatherCategories">
 
-    <main>
+    <main class="mainCategories">
       <form>
         <input type="text" id="text">
         <button onclick="check(); return false;">
@@ -71,17 +76,20 @@
 
     </main>
 
-    <aside class="column">
-      <ul>
-        <% Object.keys(families).forEach(cat => { %>
-          <li>
-            <a href="/<%= lang %>/categories/convert<%= translations.convertcategories[cat] %>.html">
-              <%= translations.categories[cat] %>
-            </a>
-          </li>
-        <% }) %>
-      </ul>
-    </aside>
+    <div class="columnCategories">
+      <aside id="lateral">
+        <nav>
+          <ul>
+            <% Object.keys(families).forEach(cat=> { %>
+              <li>
+                <a href="/<%= lang %>/categories/convert<%= translations.convertcategories[cat] %>.html">
+                  <%= translations.categories[cat] %>
+                </a>
+              </li>
+              <% }) %>
+          </ul>
+        </nav>
+      </aside>
 
     <div id="image2">
       <img src="/img/img2.jpg" alt="Units of measurement illustration" width="250" height="450" loading="lazy">
@@ -89,15 +97,15 @@
 
     <footer>
 
-      <a href="/<%= lang %>/policy_<%= lang %>.html"><%= translations.ui.legal %></a>
-      <a href="/<%= lang %>/policy_<%= lang %>.html"><%= translations.ui.cookies %></a>
+      <!-- <a href="/<%= lang %>/policy_<%= lang %>.html"><%= translations.ui.legal %></a>
+      <a href="/<%= lang %>/policy_<%= lang %>.html"><%= translations.ui.cookies %></a> -->
 
     </footer>
 
   </div>
 
   <script>
-    const conversion = <%- JSON.stringify(conversion) %>;
+    const conversion = <% - JSON.stringify(conversion) %>;
 
     function check() {
       const value = parseFloat(document.getElementById("text").value);

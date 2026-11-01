@@ -11,6 +11,8 @@
     <link rel="alternate" hreflang="pt" href="../../por/categories/convertTemperature.html">
     <link rel="alternate" hreflang="fr" href="../../fra/categories/convertTemperature.html">
     <link rel="alternate" hreflang="es" href="../../esp/categories/convertTemperature.html">
+    <meta name="description"
+        content="Free temperature unit converter. Converts Celsius, Fahrenheit, Kelvin, and Rankine.">
     <title>Convertmon - Temperature</title>
 
 </head>
@@ -28,17 +30,22 @@
 
         <div class="title">
             <h1><a href="../index_eng.html">CONVERTMON</a></h1>
+            <div class="title-bar"></div>
         </div>
 
         <div class="title_family">
             <h2>TEMPERATURE</h2>
         </div>
 
+        <div>
+            <h4 id="unitsList">Celsius · Fahrenheit · Kelvin · Rankine · Réaumur</h4>
+        </div>
+
     </header>
 
-    <div class="father">
+    <div class="fatherCategories">
 
-        <main>
+        <main class="mainCategories">
 
             <form id="converterForm">
 
@@ -63,7 +70,7 @@
 
         </main>
 
-        <div class="column">
+        <div class="columnCategories">
             <aside id="lateral">
                 <nav>
                     <ul id="menu">
@@ -95,8 +102,10 @@
 
     <footer>
 
-        <a href="../policy_eng.html">Legal Info</a>
-        <a href="../policy_eng.html">Cookie Policy</a>
+        <!-- <a href="policy_eng.html">Legal Info</a>
+        <a href="policy_eng.html">Cookie Policy</a> -->
+        <a href="policy_eng.html"></a>
+        <a href="policy_eng.html"></a>
 
     </footer>
 
@@ -107,21 +116,21 @@
         let units = [];
         let translations = {};
 
-        // Carrega el JSON de llenguatge
-        fetch("../../../data/lang_eng.json")
+        fetch("/data/lang_eng.json")
             .then(r => r.json())
-            .then(data => { translations = data.units; });
+            .then(langData => {
 
-        // Carrega el JSON
-        fetch("../../../data/units_data.json")
+                translations = langData.units;
+
+                return fetch("/data/units_data.json");
+
+            })
             .then(r => r.json())
             .then(data => {
-                units = data; // guarda el JSON globalment
 
-                // Filtra només les unitats de categoria "temperature"
+                units = data;
+
                 const temperatureUnits = data.filter(x => x.category === "temperature");
-
-                // Extreu els noms únics
                 const unitNames = [...new Set(temperatureUnits.map(x => x.from))];
 
                 unitNames.sort();
@@ -161,7 +170,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1].toUpperCase()} = ${result} ${translations[unit2].toUpperCase()}`;
+                `${value} ${translations[unit1]} = ${result} ${translations[unit2]}`;
         }
 
     </script>

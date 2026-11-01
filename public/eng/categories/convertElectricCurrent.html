@@ -11,6 +11,8 @@
     <link rel="alternate" hreflang="pt" href="../../por/categories/convertElectricCurrent.html">
     <link rel="alternate" hreflang="fr" href="../../fra/categories/convertElectricCurrent.html">
     <link rel="alternate" hreflang="es" href="../../esp/categories/convertElectricCurrent.html">
+    <meta name="description"
+        content="Free electric current unit converter. Convert amperes, milliamperes, coulombs per second, and many other units.">
     <title>Convertmon - Electric Current</title>
 
 </head>
@@ -28,17 +30,23 @@
 
         <div class="title">
             <h1><a href="../index_eng.html">CONVERTMON</a></h1>
+            <div class="title-bar"></div>
         </div>
 
         <div class="title_family">
             <h2>ELECTRIC CURRENT</h2>
         </div>
 
+        <div>
+            <h4 id="unitsList">Abamperes · Amperes · Biots · Coulombs per second · Deciamperes · Electrostatic Units of Current · Gaussian Electric Current · 
+                Gigaamperes · Kiloamperes · Megaamperes · Microamperes · Milliamperes · Nanoamperes</h4>
+        </div>
+
     </header>
 
-    <div class="father">
+    <div class="fatherCategories">
 
-        <main>
+        <main class="mainCategories">
 
             <form id="converterForm">
 
@@ -57,13 +65,12 @@
             <div id="results"></div>
 
             <div id="image1">
-                <img src="../../img/img1.jpg" alt="Units of measurement" width="650" height="200"
-                    loading="lazy">
+                <img src="../../img/img1.jpg" alt="Units of measurement" width="650" height="200" loading="lazy">
             </div>
 
         </main>
 
-        <div class="column">
+        <div class="columnCategories">
             <aside id="lateral">
                 <nav>
                     <ul id="menu">
@@ -86,8 +93,7 @@
             </aside>
 
             <div id="image2">
-                <img src="../../img/img2.jpg" alt="Units of measurement" width="250" height="450"
-                    loading="lazy">
+                <img src="../../img/img2.jpg" alt="Units of measurement" width="250" height="450" loading="lazy">
             </div>
         </div>
 
@@ -95,8 +101,10 @@
 
     <footer>
 
-        <a href="../policy_eng.html">Legal Info</a>
-        <a href="../policy_eng.html">Cookie Policy</a>
+        <!-- <a href="policy_eng.html">Legal Info</a>
+        <a href="policy_eng.html">Cookie Policy</a> -->
+        <a href="policy_eng.html"></a>
+        <a href="policy_eng.html"></a>
 
     </footer>
 
@@ -107,21 +115,21 @@
         let units = [];
         let translations = {};
 
-        // Carrega el JSON de llenguatge
-        fetch("../../../data/lang_eng.json")
+        fetch("/data/lang_eng.json")
             .then(r => r.json())
-            .then(data => { translations = data.units; });
+            .then(langData => {
 
-        // Carrega el JSON
-        fetch("../../../data/units_data.json")
+                translations = langData.units;
+
+                return fetch("/data/units_data.json");
+
+            })
             .then(r => r.json())
             .then(data => {
-                units = data; // guarda el JSON globalment
 
-                // Filtra només les unitats de categoria "electricCurrent"
+                units = data;
+
                 const electricCurrentUnits = data.filter(x => x.category === "electricCurrent");
-
-                // Extreu els noms únics
                 const unitNames = [...new Set(electricCurrentUnits.map(x => x.from))];
 
                 unitNames.sort();
@@ -161,7 +169,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1].toUpperCase()} = ${result} ${translations[unit2].toUpperCase()}`;
+                `${value} ${translations[unit1]} = ${result} ${translations[unit2]}`;
         }
 
     </script>

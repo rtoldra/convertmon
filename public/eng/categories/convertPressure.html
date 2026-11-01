@@ -11,6 +11,8 @@
     <link rel="alternate" hreflang="pt" href="../../por/categories/convertPressure.html">
     <link rel="alternate" hreflang="fr" href="../../fra/categories/convertPressure.html">
     <link rel="alternate" hreflang="es" href="../../esp/categories/convertPressure.html">
+    <meta name="description"
+        content="Free pressure unit converter. Convert atmospheres, pascals, torrs, and many other units.">
     <title>Convertmon - Pressure</title>
 
 </head>
@@ -28,17 +30,25 @@
 
         <div class="title">
             <h1><a href="../index_eng.html">CONVERTMON</a></h1>
+            <div class="title-bar"></div>
         </div>
 
         <div class="title_family">
             <h2>PRESSURE</h2>
         </div>
 
+        <div>
+            <h4 id="unitsList">Atmospheres physical · Atmospheres technical · Bars · Centimeters of mercury · Centimeters of water · Feet of mercury · Feet of water · 
+                Hectopascals · Inches of mercury · Inches of water · Kilograms-force per square metre · Kilograms-force per square millimetre · Kilopascals · 
+                Megapascals · Millibars · Millimetres of mercury · Millimetres of water · Millitorrs · Ounces per square inch · Pascals · Pounds per square foot · 
+                Pounds per square inch · Torrs</h4>
+        </div>
+
     </header>
 
-    <div class="father">
+    <div class="fatherCategories">
 
-        <main>
+        <main class="mainCategories">
 
             <form id="converterForm">
 
@@ -63,7 +73,7 @@
 
         </main>
 
-        <div class="column">
+        <div class="columnCategories">
             <aside id="lateral">
                 <nav>
                     <ul id="menu">
@@ -95,8 +105,10 @@
 
     <footer>
 
-        <a href="../policy_eng.html">Legal Info</a>
-        <a href="../policy_eng.html">Cookie Policy</a>
+        <!-- <a href="policy_eng.html">Legal Info</a>
+        <a href="policy_eng.html">Cookie Policy</a> -->
+        <a href="policy_eng.html"></a>
+        <a href="policy_eng.html"></a>
 
     </footer>
 
@@ -107,21 +119,21 @@
         let units = [];
         let translations = {};
 
-        // Carrega el JSON de llenguatge
-        fetch("../../../data/lang_eng.json")
+        fetch("/data/lang_eng.json")
             .then(r => r.json())
-            .then(data => { translations = data.units; });
+            .then(langData => {
 
-        // Carrega el JSON
-        fetch("../../../data/units_data.json")
+                translations = langData.units;
+
+                return fetch("/data/units_data.json");
+
+            })
             .then(r => r.json())
             .then(data => {
-                units = data; // guarda el JSON globalment
 
-                // Filtra només les unitats de categoria "pressure"
+                units = data;
+
                 const pressureUnits = data.filter(x => x.category === "pressure");
-
-                // Extreu els noms únics
                 const unitNames = [...new Set(pressureUnits.map(x => x.from))];
 
                 unitNames.sort();
@@ -161,7 +173,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1].toUpperCase()} = ${result} ${translations[unit2].toUpperCase()}`;
+                `${value} ${translations[unit1]} = ${result} ${translations[unit2]}`;
         }
 
     </script>
