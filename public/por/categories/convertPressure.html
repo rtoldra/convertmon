@@ -151,6 +151,7 @@
 
 
         function formatNumber(result, locale) {
+
             if (result !== 0 && Math.abs(result) < 1e-15) {
 
                 const [mantissa, exponent] = result.toExponential(10).split("e");
@@ -192,7 +193,8 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = ${formatNumber(result, locale)} ${translations[unit2]}`;
+                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = 
+                <br><br> <span class="resultValue">${formatNumber(result, locale)}</span> <br> ${translations[unit2]}`;
         }
 
     </script>

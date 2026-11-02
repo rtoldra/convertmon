@@ -171,7 +171,7 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1]} = ${result} ${translations[unit2]}`;
+                `${value} ${translations[unit1]} = <br><br> <span class="resultValue">${result}</span> <br> ${translations[unit2]}`;
         }
 
     </script>

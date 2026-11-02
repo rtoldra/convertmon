@@ -38,7 +38,8 @@
         </div>
 
         <div>
-            <h4 id="unitsList">Metres per segon · Micròmetres per segon · Mil·límetres per segon · Milles per hora · Milles per segon · Nusos · Peus per segon · 
+            <h4 id="unitsList">Metres per segon · Micròmetres per segon · Mil·límetres per segon · Milles per hora ·
+                Milles per segon · Nusos · Peus per segon ·
                 Quilòmetres per hora · Quilòmetres per segon</h4>
         </div>
 
@@ -65,8 +66,7 @@
             <div id="results"></div>
 
             <div id="image1">
-                <img src="../../img/img1.jpg" alt="Unitats de mesura" width="650" height="200"
-                    loading="lazy">
+                <img src="../../img/img1.jpg" alt="Unitats de mesura" width="650" height="200" loading="lazy">
             </div>
 
         </main>
@@ -94,8 +94,7 @@
             </aside>
 
             <div id="image2">
-                <img src="../../img/img2.jpg" alt="Unitats de mesura" width="250" height="450"
-                    loading="lazy">
+                <img src="../../img/img2.jpg" alt="Unitats de mesura" width="250" height="450" loading="lazy">
             </div>
         </div>
 
@@ -149,6 +148,7 @@
 
 
         function formatNumber(result, locale) {
+
             if (result !== 0 && Math.abs(result) < 1e-15) {
 
                 const [mantissa, exponent] = result.toExponential(10).split("e");
@@ -161,8 +161,9 @@
             return new Intl.NumberFormat(locale, {
                 maximumFractionDigits: 15
             }).format(result);
+
         }
-        
+
 
         function check() {
 
@@ -190,7 +191,8 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = ${formatNumber(result, locale)} ${translations[unit2]}`;
+                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = 
+                <br><br> <span class="resultValue">${formatNumber(result, locale)}</span> <br> ${translations[unit2]}`;
         }
 
     </script>
