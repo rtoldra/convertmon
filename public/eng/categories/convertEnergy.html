@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/unit_conversion.css">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6N94PZB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
     <link rel="icon" href="../../img/CM.png" type="image/png">
     <link rel="alternate" hreflang="ca" href="../../cat/categories/convertEnergy.html">
     <link rel="alternate" hreflang="en" href="../../eng/categories/convertEnergy.html">
@@ -37,10 +43,7 @@
             <h2>ENERGY</h2>
         </div>
 
-        <div>
-            <h4 id="unitsList">British Thermal Units · Calories I.T. · Calories nutritionals · Electronvolts · Feet poundals · Feet-pound force · Horsepower hour · 
-                Joules · Kilocalories I.T. · Kilojoules · Kilowatts hour · Megajoules · Quads · Therms Europe · Thermies · Therms US · Tons explosive · Watt-second</h4>
-        </div>
+        <div><h4 id="unitsList"></h4></div>
 
     </header>
 
@@ -81,8 +84,11 @@
                         <li><a class="units" href="convertElectricCurrent.html">Electric current</a>
                         <li><a class="units" href="convertEnergy.html">Energy</a></li>
                         <li><a class="units" href="convertForce.html">Force</a></li>
+                        <li><a class="units" href="convertFuelConsumption.html">Fuel consumption</a></li>
+                        <li><a class="units" href="convertFuelEfficiency.html">Fuel efficiency</a></li>
                         <li><a class="units" href="convertLength.html">Length</a></li>
                         <li><a class="units" href="convertMass.html">Mass</a></li>
+                        <li><a class="units" href="convertPower.html">Power</a></li>
                         <li><a class="units" href="convertPressure.html">Pressure</a></li>
                         <li><a class="units" href="convertSpeed.html">Speed</a></li>
                         <li><a class="units" href="convertTemperature.html">Temperature</a></li>
@@ -110,19 +116,22 @@
 
     </footer>
 
+    <script src="../../js/tools.js"></script>
+
     <script>
 
         document.getElementById("converterForm").addEventListener("submit", e => { e.preventDefault(); check(); });
 
         let units = [];
         let translations = {};
+        let messages = {};
 
         fetch("/data/lang_eng.json")
             .then(r => r.json())
             .then(langData => {
 
                 translations = langData.units;
-
+                messages = langData.ui;
                 return fetch("/data/units_data.json");
 
             })
@@ -134,14 +143,18 @@
                 const energyUnits = data.filter(x => x.category === "energy");
                 const unitNames = [...new Set(energyUnits.map(x => x.from))];
 
-                unitNames.sort();
+                unitNames.sort((a, b) =>
+                    translations[a].localeCompare(translations[b], 'en')
+                );
 
                 const select1 = document.getElementById("energy1");
                 const select2 = document.getElementById("energy2");
 
+                fillunitslist(unitNames);
+
                 unitNames.forEach(u => {
-                    select1.innerHTML += `<option value="${u}">${translations[u]}</option>`;
-                    select2.innerHTML += `<option value="${u}">${translations[u]}</option>`;
+                    select1.innerHTML += `<option value="${u}">${capitalize(translations[u])}</option>`;
+                    select2.innerHTML += `<option value="${u}">${capitalize(translations[u])}</option>`;
                 });
             });
 
@@ -150,18 +163,19 @@
 
             const unit1 = document.getElementById("energy1").value;
             const unit2 = document.getElementById("energy2").value;
+            const locale = document.documentElement.lang;
 
             const value = parseFloat(document.getElementById("text").value);
 
             if (isNaN(value)) {
-                document.getElementById("results").innerHTML = "Please, enter a valid number.";
+                document.getElementById("results").innerHTML = messages.invalid;
                 return;
             }
 
             const entry = units.find(x => x.from === unit1 && x.to === unit2);
 
             if (!entry) {
-                document.getElementById("results").innerHTML = "Conversion not found.";
+                document.getElementById("results").innerHTML = messages.notfound;
                 return;
             }
 
@@ -171,7 +185,8 @@
             const result = value * factor + offset;
 
             document.getElementById("results").innerHTML =
-                `${value} ${translations[unit1]} = ${result} ${translations[unit2]}`;
+                `${Intl.NumberFormat(locale).format(value)} ${translations[unit1]} = 
+                <br><br> <span class="resultValue">${formatNumber(result, locale)}</span> <br> ${translations[unit2]}`;
         }
 
     </script>

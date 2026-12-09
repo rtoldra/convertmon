@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/unit_conversion.css">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6N94PZB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
     <link rel="icon" href="../../img/CM.png" type="image/png">
     <link rel="alternate" hreflang="ca" href="../../cat/categories/convertEnergy.html">
     <link rel="alternate" hreflang="en" href="../../eng/categories/convertEnergy.html">
@@ -37,10 +43,7 @@
             <h2>ÉNERGIE</h2>
         </div>
 
-        <div>
-            <h4 id="unitsList">Calories nutritionnelles · Calories TI · Cheval-vapeur heure · Électronvolts · Joules · Kilocalories TI · Kilojoules · Kilowatts-heure · 
-                Mégajoules · Pieds-livre force · Pieds-poundals · Quads · Thermies · Therms Europe · Therms US · Tonnes explosif · Unité Thermique Britannique · Watts-seconde</h4>
-        </div>
+        <div><h4 id="unitsList"></h4></div>
 
     </header>
 
@@ -76,6 +79,7 @@
                 <nav>
                     <ul id="menu">
                         <li><a class="units" href="convertBandwidth.html">Bande passante</a></li>
+                        <li><a class="units" href="convertFuelConsumption.html">Consommation de carburant</a></li>
                         <li><a class="units" href="convertElectricCurrent.html">Courant électrique</a>
                         <li><a class="units" href="convertEnergy.html">Énergie</a></li>
                         <li><a class="units" href="convertForce.html">Force</a></li>
@@ -84,6 +88,8 @@
                         <li><a class="units" href="convertComputerDataStorage.html">Mesures imformatiques</a></li>
                         <li><a class="units" href="convertVoltage.html">Potentiel électrique</a></li>
                         <li><a class="units" href="convertPressure.html">Pression</a></li>
+                        <li><a class="units" href="convertPower.html">Puissance</a></li>
+                        <li><a class="units" href="convertFuelEfficiency.html">Rendement du carburant</a></li>
                         <li><a class="units" href="convertArea.html">Superficie</a></li>
                         <li><a class="units" href="convertTemperature.html">Température</a></li>
                         <li><a class="units" href="convertTime.html">Temps</a></li>
@@ -110,19 +116,22 @@
 
     </footer>
 
+    <script src="../../js/tools.js"></script>
+
     <script>
 
         document.getElementById("converterForm").addEventListener("submit", e => { e.preventDefault(); check(); });
 
         let units = [];
         let translations = {};
+        let messages = {};
 
         fetch("/data/lang_fra.json")
             .then(r => r.json())
             .then(langData => {
 
                 translations = langData.units;
-
+                messages = langData.ui;
                 return fetch("/data/units_data.json");
 
             })
@@ -141,28 +150,13 @@
                 const select1 = document.getElementById("energy1");
                 const select2 = document.getElementById("energy2");
 
+                fillunitslist(unitNames);
+
                 unitNames.forEach(u => {
-                    select1.innerHTML += `<option value="${u}">${translations[u]}</option>`;
-                    select2.innerHTML += `<option value="${u}">${translations[u]}</option>`;
+                    select1.innerHTML += `<option value="${u}">${capitalize(translations[u])}</option>`;
+                    select2.innerHTML += `<option value="${u}">${capitalize(translations[u])}</option>`;
                 });
             });
-
-
-        function formatNumber(result, locale) {
-
-            if (result !== 0 && Math.abs(result) < 1e-15) {
-
-                const [mantissa, exponent] = result.toExponential(10).split("e");
-
-                return `${new Intl.NumberFormat(locale, {
-                    maximumFractionDigits: 10
-                }).format(Number(mantissa))}e${exponent}`;
-            }
-
-            return new Intl.NumberFormat(locale, {
-                maximumFractionDigits: 15
-            }).format(result);
-        }
 
 
         function check() {
@@ -174,14 +168,14 @@
             const value = parseFloat(document.getElementById("text").value);
 
             if (isNaN(value)) {
-                document.getElementById("results").innerHTML = "Veuillez saisir un numéro valide.";
+                document.getElementById("results").innerHTML = messages.invalid;
                 return;
             }
 
             const entry = units.find(x => x.from === unit1 && x.to === unit2);
 
             if (!entry) {
-                document.getElementById("results").innerHTML = "Conversion introuvable.";
+                document.getElementById("results").innerHTML = messages.notfound;
                 return;
             }
 

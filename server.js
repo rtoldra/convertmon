@@ -41,6 +41,10 @@ function getFamilies() {
   return result;
 }
 
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 
 // NOVA RUTA: /cat/unit/acres-centiares
 app.get("/:lang/unit/:path", (req, res) => {
@@ -58,8 +62,11 @@ app.get("/:lang/unit/:path", (req, res) => {
 
   const families = getFamilies(); // segueix funcionant igual
 
+  console.log("conversion:", conversion);
+
   res.render("unit", {
     lang,
+    capitalize,
     conversion,
     translations,
     families
